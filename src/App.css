@@ -1,0 +1,207 @@
+/* Centers the full app and limits width like the Deliveroo page */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  color: #2e3333;
+}
+
+/* Keeps the main page on a very light grey background */
+.page {
+  background: #f3f5f5;
+  min-height: 100vh;
+}
+
+/* Creates the white top bar with a subtle divider */
+.site-header {
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-bottom: 1px solid #e9ebeb;
+}
+
+/* Sets logo size similar to reference */
+.site-logo {
+  width: 150px;
+  object-fit: contain;
+}
+
+/* Adds spacing around restaurant introduction block */
+.plat,
+.restaurant-intro {
+  padding: 36px 24px;
+  background: #ffffff;
+}
+
+/* Styles restaurant title with strong hierarchy */
+.plat > h2,
+.restaurant-title {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+/* Styles intro description in lighter grey and readable width */
+.plat > p,
+.restaurant-description {
+  max-width: 980px;
+  font-size: 30px;
+  line-height: 1.45;
+  color: #868a8a;
+}
+
+/* Creates the large grey menu area under the intro */
+.menu-section,
+section {
+  background: #f3f5f5;
+  padding: 30px 24px 44px;
+}
+
+/* Uses a two-column grid for meals in each category */
+.category-block {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 34px;
+}
+
+/* Makes the category title span both columns */
+.ctg {
+  grid-column: 1 / -1;
+}
+
+/* Styles category headings */
+.category-title,
+.ctg > h3 {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Ensures custom <container> behaves like a regular block element */
+.meal-list-item,
+container {
+  display: block;
+}
+
+/* Builds each meal card with white background and spacing */
+.box {
+  position: relative;
+  min-height: 164px;
+  padding: 18px 146px 18px 18px;
+  border-radius: 6px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Styles meal title */
+.meal-title {
+  font-size: 31px;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+/* Styles and truncates long meal descriptions to keep card heights tidy */
+.meal-description {
+  min-height: 44px;
+  font-size: 25px;
+  line-height: 1.35;
+  color: #808484;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Displays price and popularity on the same line */
+.price,
+.popular {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Styles the price text */
+.meal-price {
+  font-size: 34px;
+  color: #808484;
+}
+
+/* Adds spacing between price and popular badge */
+.popular {
+  margin-left: 14px;
+}
+
+/* Styles popular label and makes first letter uppercase */
+.meal-popular {
+  font-size: 22px;
+  color: #ff8000;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Adds orange star before popular text */
+.meal-popular:not(:empty)::before {
+  content: "★";
+  margin-right: 6px;
+}
+
+/* Positions the image on the right side of the card */
+.picture {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 118px;
+  height: 118px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Makes meal image fill the media frame cleanly */
+.meal-image,
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Reduces card grid and text sizes on tablet/mobile */
+@media (max-width: 900px) {
+  .category-block {
+    grid-template-columns: 1fr;
+  }
+
+  .restaurant-title,
+  .plat > h2 {
+    font-size: 32px;
+  }
+
+  .restaurant-description,
+  .plat > p {
+    font-size: 22px;
+  }
+
+  .category-title,
+  .ctg > h3 {
+    font-size: 30px;
+  }
+
+  .meal-title {
+    font-size: 25px;
+  }
+
+  .meal-description {
+    font-size: 20px;
+  }
+
+  .meal-price {
+    font-size: 26px;
+  }
+
+  .meal-popular {
+    font-size: 18px;
+  }
+}
